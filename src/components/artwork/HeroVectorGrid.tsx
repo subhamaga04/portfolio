@@ -80,11 +80,15 @@ export function HeroVectorGrid() {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
+      const isMobile = width < 640;
+      const dotSize = isMobile ? 2 : 1.5;
+      const half = dotSize / 2;
+
       ctx.fillStyle = colors.ink;
-      ctx.globalAlpha = 0.14;
+      ctx.globalAlpha = isMobile ? 0.32 : 0.2;
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        ctx.fillRect(n.ox - 0.75, n.oy - 0.75, 1.5, 1.5);
+        ctx.fillRect(n.ox - half, n.oy - half, dotSize, dotSize);
       }
       ctx.globalAlpha = 1;
     };
@@ -94,6 +98,11 @@ export function HeroVectorGrid() {
       if (!inViewRef.current) return;
 
       ctx.clearRect(0, 0, width, height);
+
+      const isMobile = width < 640;
+      const dotSize = isMobile ? 2 : 1.5;
+      const half = dotSize / 2;
+      const idleAlpha = isMobile ? 0.32 : 0.16;
 
       const radius = 155;
       const radiusSq = radius * radius;
@@ -141,8 +150,8 @@ export function HeroVectorGrid() {
           ctx.fill();
         } else {
           ctx.fillStyle = colors.ink;
-          ctx.globalAlpha = 0.14;
-          ctx.fillRect(n.x - 0.75, n.y - 0.75, 1.5, 1.5);
+          ctx.globalAlpha = idleAlpha;
+          ctx.fillRect(n.x - half, n.y - half, dotSize, dotSize);
         }
       }
 
@@ -212,7 +221,7 @@ export function HeroVectorGrid() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 75% 70% at 50% 42%, transparent 35%, var(--bg) 100%)",
+            "radial-gradient(ellipse 88% 76% at 50% 42%, transparent 48%, var(--bg) 100%)",
         }}
       />
       <div
